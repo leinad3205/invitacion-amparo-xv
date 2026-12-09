@@ -58,6 +58,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
 .rsvp input{width:100%;padding:13px 15px;border:1px solid #b99dcc;border-radius:25px;background:#fff9;color:#3b1b55;font:13px Montserrat;outline:none}
 .rsvp input:focus{border-color:#60327f;box-shadow:0 0 0 3px #a67ac533}
 .rsvp .btn{width:100%;margin-top:10px}
+.map-preview{max-width:470px;margin:22px auto 0;padding:10px;border:1px solid rgba(103,59,145,.25);border-radius:19px;background:rgba(255,255,255,.42);box-shadow:0 8px 22px rgba(76,36,105,.09);text-align:left}
+.map-preview iframe{display:block;width:100%;height:190px;border:0;border-radius:13px;background:#e8d8f4}
+.map-caption{display:flex;align-items:center;gap:11px;padding:12px 5px 3px;color:#4b2865}
+.map-pin{width:39px;height:39px;flex:none;border-radius:50%;display:grid;place-items:center;background:#6b3c8d;color:white;font-size:19px}
+.map-caption strong{display:block;font:600 19px "Cormorant Garamond",serif}
+.map-caption small{display:block;font-size:9px;letter-spacing:1px;color:#87669e;margin-top:2px}
+.map-preview .btn{display:block;text-align:center;margin:10px 0 0}
+.music-control{position:fixed;right:16px;bottom:17px;z-index:15;display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #ead8f7;border-radius:30px;background:linear-gradient(135deg,#754b96,#35194d);color:white;box-shadow:0 6px 22px #10051d88;font:500 10px Montserrat;letter-spacing:1px;cursor:pointer}
+.music-control .music-icon{font-size:17px}
+.music-control:active{transform:scale(.96)}
 .footer{font:italic 34px "Great Vibes",cursive;margin:25px 0 0;color:#68418a}
 .corner{position:absolute;z-index:2;font-size:clamp(48px,10vw,80px);line-height:1;filter:drop-shadow(0 5px 4px #6b438855);opacity:.9}
 .c1{top:8px;left:12px;transform:rotate(-25deg)}.c2{top:8px;right:12px;transform:rotate(25deg)}.c3{bottom:0;left:8px;transform:rotate(20deg)}.c4{bottom:0;right:8px;transform:rotate(-20deg)}
@@ -108,6 +118,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
   <p class="intro-hint" id="hint">Hay algo preparado para vos...<strong>Tocá el sobre para abrirlo</strong></p>
  </div>
 </section>
+<audio id="bgMusic" src="musica.mp3" preload="auto" loop></audio>
+<button class="music-control" id="musicToggle" type="button" aria-label="Activar o silenciar música">
+ <span class="music-icon" id="musicIcon">♫</span><span id="musicLabel">Activar música</span>
+</button>
 <main class="page">
  <div class="frame">
   <article class="invite">
@@ -126,6 +140,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
     <div class="detail"><div class="ico">◷</div><div><small>Hora</small><strong>21:30 hs</strong></div></div>
     <div class="detail"><div class="ico">⌖</div><div><small>Lugar</small><strong>Salón de Eventos Florecía</strong></div></div>
    </div>
+   <section class="map-preview" aria-label="Vista previa de la ubicación">
+    <iframe title="Mapa de Salón de Eventos Florecía" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Sal%C3%B3n%20de%20Eventos%20Florec%C3%ADa&output=embed"></iframe>
+    <div class="map-caption">
+     <div class="map-pin">⌖</div>
+     <div><strong>Salón de Eventos Florecía</strong><small>UBICACIÓN DE LA CELEBRACIÓN</small></div>
+    </div>
+    <a class="btn primary" href="https://maps.app.goo.gl/vudT58EeqjJd8jUv7" target="_blank" rel="noopener">Abrir en Google Maps</a>
+   </section>
    <div class="count-title">La cuenta regresiva comienza</div>
    <div class="countdown">
     <div class="timebox"><b id="days">00</b><span>Días</span></div>
@@ -150,16 +173,35 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
 <script>
 const intro=document.getElementById('intro'),env=document.getElementById('envelope'),hint=document.getElementById('hint');
 let stage=0;
-function openInvite(){if(stage===0){env.classList.add('open');stage=1;hint.innerHTML='Una sorpresa te espera...<strong>Tocá nuevamente para descubrir la invitación</strong>'}else{intro.classList.add('hidden');document.body.style.overflow='auto';setTimeout(()=>document.querySelector('.page').scrollIntoView({behavior:'smooth'}),250)}}
+function openInvite(){if(stage===0){env.classList.add('open');stage=1;hint.innerHTML='Una sorpresa te espera...<strong>Hacé clic nuevamente para ver la invitación</strong>'}else{intro.classList.add('hidden');document.body.style.overflow='auto';startMusic();setTimeout(()=>document.querySelector('.page').scrollIntoView({behavior:'smooth'}),250)}}
 env.addEventListener('click',openInvite);
 env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite()}});
 document.body.style.overflow='hidden';
 const spark=document.getElementById('sparkles');
 for(let i=0;i<34;i++){const s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.animationDuration=(2+Math.random()*3)+'s';spark.appendChild(s)}
+const bgMusic=document.getElementById('bgMusic');
+const musicToggle=document.getElementById('musicToggle');
+const musicIcon=document.getElementById('musicIcon');
+const musicLabel=document.getElementById('musicLabel');
+let musicOn=false;
+async function startMusic(){
+ try{await bgMusic.play();musicOn=true;updateMusicButton()}
+ catch(e){musicOn=false;updateMusicButton();musicLabel.textContent='Tocá para reproducir'}
+}
+function updateMusicButton(){
+ musicIcon.textContent=musicOn?'♫':'♪';
+ musicLabel.textContent=musicOn?'Silenciar música':'Activar música';
+ musicToggle.setAttribute('aria-label',musicOn?'Silenciar música':'Activar música');
+}
+musicToggle.addEventListener('click',async()=>{
+ if(musicOn){bgMusic.pause();musicOn=false;updateMusicButton()}
+ else{await startMusic()}
+});
+bgMusic.addEventListener('ended',()=>{musicOn=false;updateMusicButton()});
 const target=new Date('2026-12-26T21:30:00-03:00').getTime();
 function tick(){let d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}
 tick();setInterval(tick,1000);
 function confirmar(){const guest=document.getElementById('guest').value.trim();if(!guest){alert('Por favor, escribí tu nombre o grupo familiar.');return}const msg='Hola, queremos confirmar nuestra asistencia a los XV de Amparo Nadine Valdez. Somos: '+guest+'. ¡Muchas gracias!';window.open('https://wa.me/5493874866460?text='+encodeURIComponent(msg),'_blank')}
 </script>
 </body>
-</html>
+                                                                     </html>
