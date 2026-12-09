@@ -21,7 +21,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
 .page{position:relative;z-index:2;max-width:760px;margin:auto;padding:28px 17px 70px}
 .frame{position:relative;overflow:hidden;border:1px solid rgba(237,220,255,.65);border-radius:190px 190px 34px 34px;padding:10px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(180,130,220,.04));box-shadow:0 0 0 5px rgba(207,177,236,.08),0 20px 80px #08030f}
 .frame:before{content:"";position:absolute;inset:12px;border:1px solid rgba(239,224,255,.34);border-radius:180px 180px 25px 25px;pointer-events:none;z-index:3}
-.invite{position:relative;overflow:hidden;text-align:center;border-radius:180px 180px 25px 25px;padding:95px 30px 45px;background:radial-gradient(ellipse at 50% 25%,#f7edff 0,#e8d5fa 46%,#d1b5e9 100%);color:var(--ink);min-height:1100px}
+.invite{position:relative;overflow:hidden;text-align:center;border-radius:180px 180px 25px 25px;padding:95px 30px 45px;background:radial-gradient(ellipse at 50% 25%,rgba(247,237,255,.89) 0,rgba(232,213,250,.84) 46%,rgba(209,181,233,.87) 100%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:var(--ink);min-height:1100px}
 .invite:before,.invite:after{content:"✦";position:absolute;color:rgba(103,59,145,.22);font-size:34px}
 .invite:before{left:24px;top:43%}.invite:after{right:26px;top:58%}
 .topline{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#75518d;margin-bottom:12px}
@@ -136,7 +136,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
    <p class="script" style="font-size:clamp(43px,9vw,66px);line-height:1;margin:0 0 17px">Amparo Nadine Valdez</p>
    <p class="message">Una noche mágica, llena de alegría y momentos inolvidables. Me encantaría compartirla con vos.</p>
    <div class="details">
-    <div class="detail"><div class="ico">♧</div><div><small>Fecha</small><strong>26 de diciembre de 2026</strong></div></div>
+    <div class="detail"><div class="ico">♧</div><div><small>Fecha</small><strong>26 de Diciembre de 2026</strong></div></div>
     <div class="detail"><div class="ico">◷</div><div><small>Hora</small><strong>21:30 hs</strong></div></div>
     <div class="detail"><div class="ico">⌖</div><div><small>Lugar</small><strong>Salón de Eventos Florecía</strong></div></div>
    </div>
@@ -204,4 +204,4 @@ tick();setInterval(tick,1000);
 function confirmar(){const guest=document.getElementById('guest').value.trim();if(!guest){alert('Por favor, escribí tu nombre o grupo familiar.');return}const msg='Hola, queremos confirmar nuestra asistencia a los XV de Amparo Nadine Valdez. Somos: '+guest+'. ¡Muchas gracias!';window.open('https://wa.me/5493874866460?text='+encodeURIComponent(msg),'_blank')}
 </script>
 </body>
-                                                                     </html>
+  </html>
