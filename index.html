@@ -22,6 +22,17 @@ button,input{font:inherit}
 a{color:inherit}
 #invitation{opacity:0;visibility:hidden;transition:opacity 1s ease}
 #invitation.visible{opacity:1;visibility:visible}
+#invitation{position:relative}
+.ornament-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ornament{position:absolute;color:#d9d7e2;opacity:.16;line-height:1;text-shadow:0 0 18px #eee9f7}
+.ornament.star{font-size:clamp(22px,5vw,42px)}
+.ornament.crown{font-size:clamp(25px,6vw,48px);margin:0}
+.ornament.flower{font-size:clamp(30px,7vw,58px);font-family:"Cormorant Garamond",serif}
+.ornament.o1{top:5%;left:5%}.ornament.o2{top:14%;right:7%}
+.ornament.o3{top:37%;left:3%}.ornament.o4{top:52%;right:4%}
+.ornament.o5{top:72%;left:7%}.ornament.o6{top:87%;right:8%}
+.ornament.o7{top:24%;left:84%}.ornament.o8{top:63%;left:88%}
+#invitation>header,#invitation>section,#invitation>footer{position:relative;z-index:1}
 .envelope-screen{
  position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
  padding:24px;background:radial-gradient(ellipse at 50% 35%,#59436b 0%,#2b2038 48%,#15111d 100%);
@@ -152,6 +163,16 @@ footer{padding:27px;text-align:center;background:#110e18;color:#d4ccdc;font:ital
 </div>
 
 <div id="invitation">
+  <div class="ornament-layer" aria-hidden="true">
+    <span class="ornament star o1">✧</span>
+    <span class="ornament crown o2">♕</span>
+    <span class="ornament flower o3">❀</span>
+    <span class="ornament star o4">✦</span>
+    <span class="ornament flower o5">❋</span>
+    <span class="ornament crown o6">♕</span>
+    <span class="ornament star o7">✧</span>
+    <span class="ornament flower o8">❀</span>
+  </div>
   <header class="hero">
     <span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
     <div class="hero-inner">
@@ -210,17 +231,22 @@ footer{padding:27px;text-align:center;background:#110e18;color:#d4ccdc;font:ital
 const screen = document.getElementById('envelopeScreen');
 const envelope = document.getElementById('envelope');
 const invitation = document.getElementById('invitation');
-let opened = false;
+let letterOpened = false;
+let invitationOpened = false;
+const tapHint = document.querySelector('.tap-hint');
 function openInvitation(){
-  if(opened) return;
-  opened = true;
-  envelope.classList.add('open');
-  setTimeout(()=>{
-    screen.classList.add('dismiss');
-    invitation.classList.add('visible');
-    document.body.classList.remove('locked');
-    setTimeout(()=>screen.remove(),1100);
-  },1250);
+  if(!letterOpened){
+    letterOpened = true;
+    envelope.classList.add('open');
+    tapHint.textContent = 'Tocá nuevamente para descubrir la invitación';
+    return;
+  }
+  if(invitationOpened) return;
+  invitationOpened = true;
+  screen.classList.add('dismiss');
+  invitation.classList.add('visible');
+  document.body.classList.remove('locked');
+  setTimeout(()=>screen.remove(),1100);
 }
 document.getElementById('openInvite').addEventListener('click',openInvitation);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation();}});
@@ -246,4 +272,4 @@ document.getElementById('rsvpForm').addEventListener('submit',function(e){
 });
 </script>
 </body>
-  </html>
+     </html>
