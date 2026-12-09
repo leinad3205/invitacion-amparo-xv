@@ -3,69 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#21102f">
+<meta name="theme-color" content="#171321">
 <title>Mis XV · Amparo Nadine Valdez</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--night:#170d22;--plum:#2c173c;--violet:#76518e;--lav:#d9c5eb;--silver:#eee8f3;--gold:#d9c18e}
+:root{
+ --ink:#171321;--plum:#30213e;--violet:#765b8c;--lavender:#cdb9df;
+ --silver:#e7e5ed;--silver2:#aaa8b8;--silver-dark:#777487;--white:#fffaff;
+ --gold:#d6c5a1;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:#f8f2fb;font-family:Montserrat,Arial,sans-serif;font-weight:300}
-main{overflow:hidden}
-.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 22px;position:relative;background:radial-gradient(ellipse at 50% 38%,#56376d 0%,#2b1939 42%,#170d22 78%)}
-.hero:before,.hero:after{content:"";position:absolute;inset:18px;border:1px solid rgba(226,205,239,.42);pointer-events:none}
-.hero:after{inset:26px;border-color:rgba(226,205,239,.16)}
-.glow{position:absolute;width:240px;height:240px;border-radius:50%;background:#cba9e8;filter:blur(100px);opacity:.18;top:15%;left:calc(50% - 120px)}
-.hero-inner{position:relative;z-index:1;max-width:680px;animation:appear 1.5s ease both}
-.eyebrow,.section-kicker{font-size:.67rem;letter-spacing:.34em;text-transform:uppercase;color:var(--lav)}
-.crown{font-size:2rem;color:var(--gold);margin:24px 0 12px}
-h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(3.4rem,12vw,7.2rem);line-height:.88;margin:16px 0;color:#fff}
-h1 span{display:block;font-size:.53em;letter-spacing:.18em;margin-top:18px;color:var(--lav);font-style:italic}
-.rule{width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
-.hero-note{font-family:"Cormorant Garamond",serif;font-size:1.45rem;line-height:1.45;color:#eee3f5;max-width:480px;margin:0 auto}
-.scroll{margin-top:54px;color:#d9c5eb;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase}
-section{padding:86px 22px;text-align:center}
-.details{background:linear-gradient(180deg,#21132e,#2d1a3c)}
-.section-kicker{color:var(--gold)}
-h2{font:300 clamp(2.5rem,8vw,4rem)/1.05 "Cormorant Garamond",serif;margin:14px 0 22px}
-.intro{max-width:540px;margin:0 auto;color:#e5d9ec;line-height:1.9;font-size:.9rem}
-.date-card{max-width:520px;margin:42px auto 0;padding:30px 18px;border-top:1px solid #8f729f;border-bottom:1px solid #8f729f}
-.date{font:300 clamp(2.7rem,9vw,4.4rem) "Cormorant Garamond",serif;color:#fff}
-.date small{display:block;font:400 .72rem Montserrat,sans-serif;letter-spacing:.3em;color:var(--lav);text-transform:uppercase;margin-top:8px}
-.time{margin-top:22px;color:var(--gold);letter-spacing:.2em;font-size:.82rem}
-.countdown{display:flex;justify-content:center;gap:clamp(10px,4vw,30px);margin:42px auto 0;max-width:520px}
-.unit{min-width:62px}
-.unit strong{display:block;font:300 clamp(2rem,7vw,3rem) "Cormorant Garamond",serif;color:#fff}
-.unit span{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
-.place{background:radial-gradient(ellipse at center,#3c2450,#1b1026 70%)}
-.place-name{font:400 clamp(1.8rem,6vw,2.8rem) "Cormorant Garamond",serif;color:#fff;margin:24px 0 8px}
-.place-sub{color:#d9c5eb;font-size:.8rem;letter-spacing:.1em}
-.map-link{display:inline-block;margin-top:28px;padding:14px 20px;border:1px solid var(--gold);color:#f5eafc;text-decoration:none;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;transition:.25s}
-.map-link:hover{background:rgba(217,193,142,.12);transform:translateY(-2px)}
-.rsvp{background:linear-gradient(180deg,#2b1939,#170d22);padding-bottom:100px}
-.form-wrap{max-width:480px;margin:34px auto 0;text-align:left}
-label{display:block;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--lav);margin:0 0 10px}
-input{width:100%;padding:16px 15px;background:rgba(255,255,255,.07);border:1px solid rgba(224,202,239,.45);border-radius:2px;color:#fff;font:400 .95rem Montserrat,sans-serif;outline:none}
-input:focus{border-color:var(--gold)}
-input::placeholder{color:#bbaac7}
-button{width:100%;margin-top:18px;padding:17px 14px;border:1px solid var(--gold);background:linear-gradient(110deg,#9a79ad,#6f4d84);color:#fff;font:500 .72rem Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.25s}
-button:hover{filter:brightness(1.13);transform:translateY(-2px)}
-.hint{font-size:.72rem;line-height:1.7;color:#c7b7d1;text-align:center;margin:16px 0 0}
-footer{padding:25px;text-align:center;background:#120a1a;color:#bbaac7;font:italic 1.2rem "Cormorant Garamond",serif}
-.spark{position:absolute;color:#f1e4ff;opacity:.55;animation:twinkle 3s infinite ease-in-out}
+body{margin:0;background:var(--ink);color:var(--white);font-family:Montserrat,Arial,sans-serif;font-weight:300}
+body.locked{overflow:hidden}
+button,input{font:inherit}
+a{color:inherit}
+#invitation{opacity:0;visibility:hidden;transition:opacity 1s ease}
+#invitation.visible{opacity:1;visibility:visible}
+.envelope-screen{
+ position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+ padding:24px;background:radial-gradient(ellipse at 50% 35%,#59436b 0%,#2b2038 48%,#15111d 100%);
+ transition:opacity 1s ease,visibility 1s ease;overflow:hidden
+}
+.envelope-screen:before,.envelope-screen:after{
+ content:"";position:absolute;inset:16px;border:1px solid rgba(231,229,237,.4);pointer-events:none
+}
+.envelope-screen:after{inset:24px;border-color:rgba(231,229,237,.16)}
+.envelope-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.intro-copy{position:absolute;top:9%;left:20px;right:20px;text-align:center}
+.intro-copy .small{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:#e1d7e9}
+.intro-copy h2{font:400 clamp(2rem,7vw,3.2rem) "Cormorant Garamond",serif;margin:10px 0;color:#fff}
+.envelope-wrap{position:relative;width:min(88vw,410px);height:270px;margin-top:90px;perspective:1200px;cursor:pointer}
+.envelope-shadow{position:absolute;inset:30px 15px 0;background:#08060d;filter:blur(24px);opacity:.55;border-radius:12px}
+.envelope{
+ position:absolute;inset:0;border-radius:5px;background:linear-gradient(145deg,#d8d7e0,#aaa8b9 48%,#777487);
+ box-shadow:0 22px 65px #09070f99;overflow:visible
+}
+.envelope:before{
+ content:"";position:absolute;inset:0;z-index:3;
+ background:linear-gradient(145deg,#eeeef3,#b9b8c7 50%,#858396);
+ clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+ border-radius:5px
+}
+.envelope:after{
+ content:"";position:absolute;inset:0;z-index:4;
+ background:linear-gradient(35deg,#888697,#d9d8e1 52%,#aaa9b8);
+ clip-path:polygon(0 100%,50% 45%,100% 100%);
+ border-radius:0 0 5px 5px
+}
+.flap{
+ position:absolute;inset:0;z-index:5;background:linear-gradient(145deg,#f0eff4,#c5c3d0 65%,#9290a2);
+ clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform 1s ease;backface-visibility:hidden
+}
+.letter{
+ position:absolute;z-index:2;left:8%;right:8%;top:13%;height:80%;padding:22px 15px;
+ background:linear-gradient(160deg,#fffefa,#e8e4ee);color:#4b3b57;text-align:center;
+ box-shadow:0 2px 14px #17132133;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),top 1.2s ease
+}
+.letter .monogram{font:2.4rem "Great Vibes",cursive;color:#79648b}
+.letter p{font:italic 1rem "Cormorant Garamond",serif;margin:5px 0}
+.seal{
+ position:absolute;z-index:7;left:50%;top:51%;transform:translate(-50%,-50%);
+ width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 30%,#f5f2f8,#aaa7b9 55%,#716c83);
+ border:2px solid #f0edf4;box-shadow:0 3px 12px #17132155;color:#51435f;
+ font:1.8rem "Cormorant Garamond",serif;transition:opacity .3s ease
+}
+.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope-wrap.open .letter{transform:translateY(-145px);top:0;z-index:6}
+.envelope-wrap.open .seal{opacity:0}
+.tap-hint{position:absolute;top:calc(100% + 27px);left:0;right:0;text-align:center;color:#eee8f3;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;animation:pulse 2s infinite}
+.open-btn{position:absolute;inset:0;z-index:10;border:0;background:transparent;cursor:pointer}
+.open-btn:focus-visible{outline:2px solid white;outline-offset:8px}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.9;transform:scale(1.25)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero{
+ min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:65px 24px;position:relative;
+ background:radial-gradient(ellipse at 50% 35%,#5b416d 0%,#30213e 43%,#171321 82%)
+}
+.hero:before,.hero:after{content:"";position:absolute;inset:18px;border:1px solid rgba(231,229,237,.42);pointer-events:none}
+.hero:after{inset:27px;border-color:rgba(231,229,237,.17)}
+.hero-inner{position:relative;z-index:1;max-width:700px;animation:fadeUp 1.5s ease both}
+.eyebrow,.section-kicker{font-size:.64rem;letter-spacing:.34em;text-transform:uppercase;color:var(--silver)}
+.crown{font-size:2rem;color:var(--silver);margin:25px 0 12px;text-shadow:0 0 20px #fff8}
+.hero h1{font:400 clamp(3.8rem,14vw,8rem)/.82 "Great Vibes",cursive;margin:25px 0 10px;color:#fff;text-shadow:0 4px 30px #e7e5ed55}
+.hero h1 span{display:block;font:300 clamp(1.35rem,5vw,2.2rem) "Cormorant Garamond",serif;letter-spacing:.25em;text-transform:uppercase;margin-top:26px;color:#e3dce9}
+.rule{width:125px;height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:30px auto}
+.hero-note{font:italic 1.45rem/1.45 "Cormorant Garamond",serif;color:#f0eaf4;max-width:490px;margin:0 auto}
+.hero-date{margin-top:46px;color:#e5e0eb;font-size:.67rem;letter-spacing:.28em;text-transform:uppercase}
+.spark{position:absolute;color:#f5f0fa;opacity:.6;animation:twinkle 3s infinite ease-in-out}
 .s1{top:18%;left:15%}.s2{top:30%;right:14%;animation-delay:1s}.s3{bottom:22%;left:20%;animation-delay:1.7s}.s4{bottom:16%;right:18%;animation-delay:.6s}
-@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.8;transform:scale(1.3)}}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@media(min-width:700px){section{padding:110px 30px}.hero:before{inset:34px}.hero:after{inset:43px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+section{padding:88px 22px;text-align:center;position:relative}
+.details{background:linear-gradient(180deg,#21182c,#342344)}
+.section-kicker{color:#c9c4d2}
+h2.section-title{font:300 clamp(2.7rem,9vw,4.5rem)/1.03 "Cormorant Garamond",serif;margin:15px 0 22px;color:#fff}
+.intro{max-width:550px;margin:0 auto;color:#e3dce9;line-height:1.9;font-size:.88rem}
+.date-card{max-width:530px;margin:42px auto 0;padding:30px 18px;border-top:1px solid #c8c4d2;border-bottom:1px solid #c8c4d2;position:relative}
+.date-card:before,.date-card:after{content:"✧";position:absolute;top:50%;transform:translateY(-50%);color:#d8d5df;font-size:1.1rem}
+.date-card:before{left:0}.date-card:after{right:0}
+.date{font:300 clamp(3rem,10vw,4.8rem) "Cormorant Garamond",serif;color:#fff}
+.date small{display:block;font:400 .7rem Montserrat,sans-serif;letter-spacing:.32em;color:#d7d2df;text-transform:uppercase;margin-top:8px}
+.time{margin-top:22px;color:#e0dce6;letter-spacing:.22em;font-size:.78rem}
+.countdown{display:flex;justify-content:center;gap:clamp(10px,4vw,30px);margin:42px auto 0;max-width:530px}
+.unit{min-width:60px}.unit strong{display:block;font:300 clamp(2rem,7vw,3rem) "Cormorant Garamond",serif;color:#fff}
+.unit span{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:#d4cbdc}
+.place{background:radial-gradient(ellipse at center,#493258,#1b1425 72%)}
+.place-name{font:400 clamp(2rem,7vw,3.1rem) "Cormorant Garamond",serif;color:#fff;margin:24px 0 8px}
+.place-sub{color:#d9d3e1;font-size:.75rem;letter-spacing:.14em}
+.map-link{display:inline-block;margin-top:28px;padding:14px 22px;border:1px solid #d8d5df;color:#fff;text-decoration:none;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.map-link:hover{background:#e7e5ed18;transform:translateY(-2px)}
+.rsvp{background:linear-gradient(180deg,#30213e,#171321);padding-bottom:100px}
+.form-wrap{max-width:480px;margin:34px auto 0;text-align:left}
+label{display:block;font-size:.67rem;letter-spacing:.13em;text-transform:uppercase;color:#d9d3e1;margin:0 0 10px}
+input{width:100%;padding:16px 15px;background:#ffffff0d;border:1px solid #c7c1d080;border-radius:2px;color:#fff;outline:none}
+input:focus{border-color:#e7e5ed}input::placeholder{color:#b9b1c4}
+button.submit{width:100%;margin-top:18px;padding:17px 14px;border:1px solid #dedbe5;background:linear-gradient(110deg,#8c7c9c,#5e4c70);color:#fff;font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;transition:.25s}
+button.submit:hover{filter:brightness(1.13);transform:translateY(-2px)}
+.hint{font-size:.7rem;line-height:1.7;color:#c9c1d1;text-align:center;margin:16px 0 0}
+footer{padding:27px;text-align:center;background:#110e18;color:#d4ccdc;font:italic 1.35rem "Cormorant Garamond",serif}
+@media(min-width:700px){section{padding:112px 30px}.hero:before{inset:34px}.hero:after{inset:43px}}
+@media(max-width:390px){.envelope-wrap{height:235px}.letter{padding:16px 10px}.letter .monogram{font-size:2rem}.letter p{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-<body>
-<main>
+<body class="locked">
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="intro-copy">
+    <div class="small">Una invitación especial</div>
+    <h2>Para vos, con cariño</h2>
+  </div>
+  <div class="envelope-wrap" id="envelope">
+    <div class="envelope-shadow"></div>
+    <div class="envelope">
+      <div class="letter">
+        <div class="monogram">A</div>
+        <p>Con mucha ilusión te invito<br>a celebrar mis quince años</p>
+        <p style="font-size:.75rem;letter-spacing:.12em;margin-top:13px">AM PARO · 26.12.2026</p>
+      </div>
+      <div class="flap"></div>
+      <div class="seal">A</div>
+    </div>
+    <button class="open-btn" id="openInvite" aria-label="Abrir invitación"></button>
+    <div class="tap-hint">Tocá el sobre para abrir</div>
+  </div>
+</div>
+
+<div id="invitation">
   <header class="hero">
-    <div class="glow"></div>
     <span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
     <div class="hero-inner">
       <div class="eyebrow">Una noche para recordar</div>
@@ -74,13 +161,13 @@ footer{padding:25px;text-align:center;background:#120a1a;color:#bbaac7;font:ital
       <h1>Amparo <span>Nadine Valdez</span></h1>
       <div class="rule"></div>
       <p class="hero-note">Hay momentos que se vuelven eternos cuando se comparten con quienes más queremos.</p>
-      <div class="scroll">Te espero para celebrar · 26.12.2026</div>
+      <div class="hero-date">26 · Diciembre · 2026 &nbsp; | &nbsp; 21:30 hs</div>
     </div>
   </header>
 
   <section class="details">
     <div class="section-kicker">Con mucha ilusión</div>
-    <h2>Quiero compartir<br>esta noche con vos</h2>
+    <h2 class="section-title">Quiero compartir<br>esta noche con vos</h2>
     <p class="intro">Será una noche llena de alegría, emoción y momentos inolvidables. Me encantaría que formes parte de este día tan especial.</p>
     <div class="date-card">
       <div class="date">26 <small>Diciembre · 2026</small></div>
@@ -96,50 +183,67 @@ footer{padding:25px;text-align:center;background:#120a1a;color:#bbaac7;font:ital
 
   <section class="place">
     <div class="section-kicker">El lugar</div>
-    <h2>Nos encontramos en</h2>
+    <h2 class="section-title">Nos encontramos en</h2>
     <div class="crown">⌖</div>
     <div class="place-name">Salón de Eventos Florecía</div>
     <div class="place-sub">26 DE DICIEMBRE · 21:30 H</div>
-    <a class="map-link" href="https://maps.app.goo.gl/vudT58EeqjJd8jUv7" target="_blank" rel="noopener noreferrer">Cómo llegar · Ver ubicación en Google Maps ↗</a>
+    <a class="map-link" href="https://maps.app.goo.gl/vudT58EeqjJd8jUv7" target="_blank" rel="noopener noreferrer">Cómo llegar · Google Maps ↗</a>
   </section>
 
   <section class="rsvp">
     <div class="section-kicker">Tu presencia es mi regalo</div>
-    <h2>¿Me acompañás?</h2>
+    <h2 class="section-title">¿Me acompañás?</h2>
     <p class="intro">Confirmá tu asistencia completando tu nombre o el de tu familia. Se abrirá WhatsApp con el mensaje listo para enviar.</p>
     <div class="form-wrap">
       <form id="rsvpForm">
         <label for="guest">Nombre de la familia, persona o amigo</label>
         <input id="guest" name="guest" type="text" maxlength="90" placeholder="Escribí tu nombre aquí" required>
-        <button type="submit">Confirmar por WhatsApp</button>
+        <button class="submit" type="submit">Confirmar por WhatsApp</button>
       </form>
       <p class="hint">Tu confirmación será enviada directamente a la familia de Amparo.</p>
     </div>
   </section>
-</main>
-<footer>Con cariño, Amparo ♡</footer>
+  <footer>Con cariño, Amparo ♡</footer>
+</div>
+
 <script>
+const screen = document.getElementById('envelopeScreen');
+const envelope = document.getElementById('envelope');
+const invitation = document.getElementById('invitation');
+let opened = false;
+function openInvitation(){
+  if(opened) return;
+  opened = true;
+  envelope.classList.add('open');
+  setTimeout(()=>{
+    screen.classList.add('dismiss');
+    invitation.classList.add('visible');
+    document.body.classList.remove('locked');
+    setTimeout(()=>screen.remove(),1100);
+  },1250);
+}
+document.getElementById('openInvite').addEventListener('click',openInvitation);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation();}});
 const eventDate = new Date('2026-12-26T21:30:00-03:00').getTime();
 function updateCountdown(){
-  let distance = eventDate - Date.now();
-  if(distance < 0) distance = 0;
-  const values = {
-    days: Math.floor(distance / 86400000),
-    hours: Math.floor((distance % 86400000) / 3600000),
-    minutes: Math.floor((distance % 3600000) / 60000),
-    seconds: Math.floor((distance % 60000) / 1000)
+  let distance = Math.max(0,eventDate-Date.now());
+  const values={
+    days:Math.floor(distance/86400000),
+    hours:Math.floor((distance%86400000)/3600000),
+    minutes:Math.floor((distance%3600000)/60000),
+    seconds:Math.floor((distance%60000)/1000)
   };
   Object.entries(values).forEach(([id,value])=>document.getElementById(id).textContent=String(value).padStart(2,'0'));
 }
-updateCountdown(); setInterval(updateCountdown,1000);
+updateCountdown();setInterval(updateCountdown,1000);
 document.getElementById('rsvpForm').addEventListener('submit',function(e){
   e.preventDefault();
-  const guest = document.getElementById('guest').value.trim();
-  if(!guest) return;
-  const message = `Hola, queremos confirmar nuestra asistencia a los XV de Amparo Nadine Valdez. Somos: ${guest}. ¡Muchas gracias!`;
-  const phone = '5493874866460';
+  const guest=document.getElementById('guest').value.trim();
+  if(!guest)return;
+  const message=`Hola, queremos confirmar nuestra asistencia a los XV de Amparo Nadine Valdez. Somos: ${guest}. ¡Muchas gracias!`;
+  const phone='5493874866460';
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener');
 });
 </script>
 </body>
-</html>
+  </html>
