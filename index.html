@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21102f">
+<title>Mis XV · Amparo Nadine Valdez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#170d22;--plum:#2c173c;--violet:#76518e;--lav:#d9c5eb;--silver:#eee8f3;--gold:#d9c18e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#f8f2fb;font-family:Montserrat,Arial,sans-serif;font-weight:300}
+main{overflow:hidden}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 22px;position:relative;background:radial-gradient(ellipse at 50% 38%,#56376d 0%,#2b1939 42%,#170d22 78%)}
+.hero:before,.hero:after{content:"";position:absolute;inset:18px;border:1px solid rgba(226,205,239,.42);pointer-events:none}
+.hero:after{inset:26px;border-color:rgba(226,205,239,.16)}
+.glow{position:absolute;width:240px;height:240px;border-radius:50%;background:#cba9e8;filter:blur(100px);opacity:.18;top:15%;left:calc(50% - 120px)}
+.hero-inner{position:relative;z-index:1;max-width:680px;animation:appear 1.5s ease both}
+.eyebrow,.section-kicker{font-size:.67rem;letter-spacing:.34em;text-transform:uppercase;color:var(--lav)}
+.crown{font-size:2rem;color:var(--gold);margin:24px 0 12px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(3.4rem,12vw,7.2rem);line-height:.88;margin:16px 0;color:#fff}
+h1 span{display:block;font-size:.53em;letter-spacing:.18em;margin-top:18px;color:var(--lav);font-style:italic}
+.rule{width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
+.hero-note{font-family:"Cormorant Garamond",serif;font-size:1.45rem;line-height:1.45;color:#eee3f5;max-width:480px;margin:0 auto}
+.scroll{margin-top:54px;color:#d9c5eb;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase}
+section{padding:86px 22px;text-align:center}
+.details{background:linear-gradient(180deg,#21132e,#2d1a3c)}
+.section-kicker{color:var(--gold)}
+h2{font:300 clamp(2.5rem,8vw,4rem)/1.05 "Cormorant Garamond",serif;margin:14px 0 22px}
+.intro{max-width:540px;margin:0 auto;color:#e5d9ec;line-height:1.9;font-size:.9rem}
+.date-card{max-width:520px;margin:42px auto 0;padding:30px 18px;border-top:1px solid #8f729f;border-bottom:1px solid #8f729f}
+.date{font:300 clamp(2.7rem,9vw,4.4rem) "Cormorant Garamond",serif;color:#fff}
+.date small{display:block;font:400 .72rem Montserrat,sans-serif;letter-spacing:.3em;color:var(--lav);text-transform:uppercase;margin-top:8px}
+.time{margin-top:22px;color:var(--gold);letter-spacing:.2em;font-size:.82rem}
+.countdown{display:flex;justify-content:center;gap:clamp(10px,4vw,30px);margin:42px auto 0;max-width:520px}
+.unit{min-width:62px}
+.unit strong{display:block;font:300 clamp(2rem,7vw,3rem) "Cormorant Garamond",serif;color:#fff}
+.unit span{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
+.place{background:radial-gradient(ellipse at center,#3c2450,#1b1026 70%)}
+.place-name{font:400 clamp(1.8rem,6vw,2.8rem) "Cormorant Garamond",serif;color:#fff;margin:24px 0 8px}
+.place-sub{color:#d9c5eb;font-size:.8rem;letter-spacing:.1em}
+.map-link{display:inline-block;margin-top:28px;padding:14px 20px;border:1px solid var(--gold);color:#f5eafc;text-decoration:none;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;transition:.25s}
+.map-link:hover{background:rgba(217,193,142,.12);transform:translateY(-2px)}
+.rsvp{background:linear-gradient(180deg,#2b1939,#170d22);padding-bottom:100px}
+.form-wrap{max-width:480px;margin:34px auto 0;text-align:left}
+label{display:block;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--lav);margin:0 0 10px}
+input{width:100%;padding:16px 15px;background:rgba(255,255,255,.07);border:1px solid rgba(224,202,239,.45);border-radius:2px;color:#fff;font:400 .95rem Montserrat,sans-serif;outline:none}
+input:focus{border-color:var(--gold)}
+input::placeholder{color:#bbaac7}
+button{width:100%;margin-top:18px;padding:17px 14px;border:1px solid var(--gold);background:linear-gradient(110deg,#9a79ad,#6f4d84);color:#fff;font:500 .72rem Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.25s}
+button:hover{filter:brightness(1.13);transform:translateY(-2px)}
+.hint{font-size:.72rem;line-height:1.7;color:#c7b7d1;text-align:center;margin:16px 0 0}
+footer{padding:25px;text-align:center;background:#120a1a;color:#bbaac7;font:italic 1.2rem "Cormorant Garamond",serif}
+.spark{position:absolute;color:#f1e4ff;opacity:.55;animation:twinkle 3s infinite ease-in-out}
+.s1{top:18%;left:15%}.s2{top:30%;right:14%;animation-delay:1s}.s3{bottom:22%;left:20%;animation-delay:1.7s}.s4{bottom:16%;right:18%;animation-delay:.6s}
+@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.8;transform:scale(1.3)}}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){section{padding:110px 30px}.hero:before{inset:34px}.hero:after{inset:43px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="glow"></div>
+    <span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
+    <div class="hero-inner">
+      <div class="eyebrow">Una noche para recordar</div>
+      <div class="crown">♕</div>
+      <div class="eyebrow">Mis quince años</div>
+      <h1>Amparo <span>Nadine Valdez</span></h1>
+      <div class="rule"></div>
+      <p class="hero-note">Hay momentos que se vuelven eternos cuando se comparten con quienes más queremos.</p>
+      <div class="scroll">Te espero para celebrar · 26.12.2026</div>
+    </div>
+  </header>
+
+  <section class="details">
+    <div class="section-kicker">Con mucha ilusión</div>
+    <h2>Quiero compartir<br>esta noche con vos</h2>
+    <p class="intro">Será una noche llena de alegría, emoción y momentos inolvidables. Me encantaría que formes parte de este día tan especial.</p>
+    <div class="date-card">
+      <div class="date">26 <small>Diciembre · 2026</small></div>
+      <div class="time">21:30 HORAS</div>
+    </div>
+    <div class="countdown" aria-label="Cuenta regresiva">
+      <div class="unit"><strong id="days">--</strong><span>Días</span></div>
+      <div class="unit"><strong id="hours">--</strong><span>Horas</span></div>
+      <div class="unit"><strong id="minutes">--</strong><span>Minutos</span></div>
+      <div class="unit"><strong id="seconds">--</strong><span>Segundos</span></div>
+    </div>
+  </section>
+
+  <section class="place">
+    <div class="section-kicker">El lugar</div>
+    <h2>Nos encontramos en</h2>
+    <div class="crown">⌖</div>
+    <div class="place-name">Salón de Eventos Florecía</div>
+    <div class="place-sub">26 DE DICIEMBRE · 21:30 H</div>
+    <a class="map-link" href="https://maps.app.goo.gl/vudT58EeqjJd8jUv7" target="_blank" rel="noopener noreferrer">Cómo llegar · Ver ubicación en Google Maps ↗</a>
+  </section>
+
+  <section class="rsvp">
+    <div class="section-kicker">Tu presencia es mi regalo</div>
+    <h2>¿Me acompañás?</h2>
+    <p class="intro">Confirmá tu asistencia completando tu nombre o el de tu familia. Se abrirá WhatsApp con el mensaje listo para enviar.</p>
+    <div class="form-wrap">
+      <form id="rsvpForm">
+        <label for="guest">Nombre de la familia, persona o amigo</label>
+        <input id="guest" name="guest" type="text" maxlength="90" placeholder="Escribí tu nombre aquí" required>
+        <button type="submit">Confirmar por WhatsApp</button>
+      </form>
+      <p class="hint">Tu confirmación será enviada directamente a la familia de Amparo.</p>
+    </div>
+  </section>
+</main>
+<footer>Con cariño, Amparo ♡</footer>
+<script>
+const eventDate = new Date('2026-12-26T21:30:00-03:00').getTime();
+function updateCountdown(){
+  let distance = eventDate - Date.now();
+  if(distance < 0) distance = 0;
+  const values = {
+    days: Math.floor(distance / 86400000),
+    hours: Math.floor((distance % 86400000) / 3600000),
+    minutes: Math.floor((distance % 3600000) / 60000),
+    seconds: Math.floor((distance % 60000) / 1000)
+  };
+  Object.entries(values).forEach(([id,value])=>document.getElementById(id).textContent=String(value).padStart(2,'0'));
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+document.getElementById('rsvpForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const guest = document.getElementById('guest').value.trim();
+  if(!guest) return;
+  const message = `Hola, queremos confirmar nuestra asistencia a los XV de Amparo Nadine Valdez. Somos: ${guest}. ¡Muchas gracias!`;
+  const phone = '5493874866460';
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank','noopener');
+});
+</script>
+</body>
+</html>
