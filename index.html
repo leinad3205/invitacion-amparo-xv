@@ -156,13 +156,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;ba
     <div class="timebox"><b id="minutes">00</b><span>Minutos</span></div>
     <div class="timebox"><b id="seconds">00</b><span>Segundos</span></div>
    </div>
-   <div class="actions">
-    <a class="btn primary" href="https://maps.app.goo.gl/vudT58EeqjJd8jUv7" target="_blank" rel="noopener">⌖ Cómo llegar</a>
-    <a class="btn secondary" href="#confirmar">Confirmar asistencia</a>
-   </div>
    <section class="rsvp" id="confirmar">
-    <h2>¡Te espero!</h2>
-    <p>Confirmá tu presencia para compartir esta noche especial.</p>
+    <h2>Confirmar asistencia</h2>
+    <p>¡Te espero para compartir esta noche tan especial!</p>
     <input id="guest" type="text" placeholder="Escribí tu nombre o grupo familiar" autocomplete="name">
     <button class="btn primary" onclick="confirmar()">Confirmar por WhatsApp</button>
    </section>
@@ -204,4 +200,4 @@ tick();setInterval(tick,1000);
 function confirmar(){const guest=document.getElementById('guest').value.trim();if(!guest){alert('Por favor, escribí tu nombre o grupo familiar.');return}const msg='Hola, queremos confirmar nuestra asistencia a los XV de Amparo Nadine Valdez. Somos: '+guest+'. ¡Muchas gracias!';window.open('https://wa.me/5493874866460?text='+encodeURIComponent(msg),'_blank')}
 </script>
 </body>
-  </html>
+</html>
